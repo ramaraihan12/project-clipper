@@ -1,0 +1,32 @@
+# Allow list: nothing is tracked unless it is named here. This folder also holds
+# keys, tokens, source videos, transcripts and the posting queue, and a deny list
+# only protects against what someone thought of.
+/*
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/ci.yml
+!/clipper/
+/clipper/*
+!/clipper/*.py
+!/tests/
+/tests/*
+!/tests/*.py
+!/.env.example
+!/.gitignore
+!/LICENSE
+!/README.md
+!/config.example.toml
+!/pytest.ini
+!/requirements.txt
+!/requirements-dev.txt
+!/requirements-gpu.txt
+!/run.py
+!/schedule.py
+!/publish.py
+!/rerender.py
+!/frame_check.py
+!/index.html
+!/privacy.html
+!/terms.html

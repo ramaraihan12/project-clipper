@@ -1,0 +1,108 @@
+# Copy to config.toml, which git ignores, and change what you need. Every line
+# is optional: anything left out uses the default in clipper/config.py.
+#
+# Keep plain settings above the first [table]. In TOML, everything after a
+# header belongs to that table, so a setting placed below one is lost.
+
+# --- clips ---
+min_clip_seconds = 30.0
+max_clip_seconds = 60.0
+target_clips = 12
+
+# --- transcription ---
+whisper_model = "large-v3-turbo"
+# Without an NVIDIA GPU, use these two. int8_float16 does not run on a CPU.
+# whisper_device = "cpu"
+# whisper_compute_type = "int8"
+
+# Leave out to detect the language.
+# language = "en"
+
+# If Whisper returns text without punctuation, clips cannot be cut on sentence
+# edges. A short punctuated sentence in the language of the source fixes it, and
+# names spelled here are more likely to be spelled right in the subtitles.
+# whisper_initial_prompt = "Welcome back to the show. Today we are talking about bread."
+
+# --- subtitles ---
+burn_subtitles = true
+subtitle_font = "Arial"      # must be installed on this machine
+subtitle_font_size = 64
+subtitle_margin_v = 420      # from the bottom, clear of the app's own buttons
+
+# --- on-screen hook, cold open, jump cuts ---
+# The first two need a Gemini key: the model writes the hook and picks the line.
+hook_overlay_seconds = 0.0   # 3.0 shows a text box over the opening seconds
+cold_open = false            # true plays the clip's sharpest line first
+jump_cut_seconds = 0.0       # 0.4 removes pauses of 0.4 s and longer
+
+# --- framing ---
+# "face"   follows the dominant face, decided per camera shot
+# "center" crops the middle
+# "split"  stacks two speakers
+reframe_mode = "face"
+
+# --- watermark ---
+# watermark_path = "assets/logo.png"
+# watermark_position = "top-left"   # top-left | top-right | bottom-left | bottom-right
+
+# --- Gemini ---
+use_gemini = true
+# Model names get retired. A 404 in the log means it is time to change this.
+gemini_model = "gemini-flash-latest"
+gemini_model_fallbacks = ["gemini-flash-lite-latest"]
+
+# --- files ---
+cleanup_work = true          # delete intermediates after a successful run
+
+# --- posting ---
+posting_hours = [7, 23]      # local hours in which posts may be scheduled
+
+# Uploads from a Google Cloud project that has not passed YouTube's API audit are
+# locked to private, whatever this says.
+youtube_privacy_status = "private"
+
+# DRAFT waits in Meta Business Suite for you to release it; PUBLISHED goes live.
+facebook_video_state = "DRAFT"
+# Only needed when your account manages several Pages. `python publish.py
+# meta-whoami` lists the ids.
+# facebook_page_id = ""
+# instagram_user_id = ""
+instagram_share_to_feed = true
+instagram_processing_timeout = 600
+
+# Posts per rolling 24 hours. Check the current limits of each platform.
+[platform_daily_limit]
+youtube = 100
+instagram = 25
+facebook = 30
+tiktok = 10
+x = 20
+
+# Minutes between two posts on the same platform.
+[platform_min_gap_minutes]
+youtube = 30
+instagram = 45
+facebook = 30
+tiktok = 60
+x = 20
+
+# --- brief ---
+# Rules the clips have to follow. Setting `focus` or `avoid` makes the brief
+# binding: the offline heuristic cannot read a brief, so the run stops instead of
+# falling back to it when Gemini is unavailable.
+[campaign]
+# name = "Example Bakery"
+# focus = "how the bakery makes its sourdough"
+# avoid = ["politics", "sponsor segments"]
+# angle = "small mistakes that ruin a loaf"
+# hashtags = ["#ExampleBakery"]
+# cta = "Full episode on our channel"
+# hook_examples = ["YOUR BREAD IS LYING TO YOU"]
+# platforms = ["instagram", "tiktok"]
+# one_platform_per_clip = true
+# daily_per_platform = 1
+# allowed_sources = ["https://example.com/episode-12"]
+# allowed_sources_file = "campaigns/example-sources.txt"
+
+[campaign.mentions]
+# instagram = "@examplebakery"

@@ -1,0 +1,21 @@
+# Core pipeline
+faster-whisper>=1.2,<2
+scenedetect>=0.7,<0.8
+
+# OpenCV 5.0 removed the objdetect module, which takes CascadeClassifier with
+# it and breaks face-tracked reframing. Stay on 4.x until reframe.py migrates
+# to a dnn-based detector.
+opencv-python>=4.12,<5
+
+# Clip selection, hooks and captions. Optional at runtime: without a key the
+# pipeline falls back to its offline heuristics.
+google-genai>=2,<4
+
+# YouTube publishing. Only used by publish.py.
+google-api-python-client>=2,<3
+google-auth-oauthlib>=1,<2
+
+# Facebook and Instagram publishing. The Graph API is plain HTTP.
+requests>=2.32,<3
+
+# Not installed by pip: ffmpeg and ffprobe, both required.
