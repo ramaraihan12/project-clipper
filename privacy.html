@@ -21,41 +21,54 @@
 <body>
 
 <h1>Privacy Policy</h1>
-<p class="sub">Project Clipper — effective 21 September 2026</p>
+<p class="sub">Project Clipper — effective 23 December 2026</p>
 
 <p>
   Project Clipper is a personal desktop application operated by a single
   independent developer for their own use. This policy describes what the
-  application does with information. It is short because the application
-  collects very little.
+  developer's own copy does with information. The source code is
+  <a href="https://github.com/ramaraihan12/project-clipper">public</a>; people
+  who run it use their own credentials, and the developer receives no data from
+  their copies.
 </p>
 
 <h2>1. No data is collected from other people</h2>
 <p>
-  The application has no user accounts, no sign-up, and no hosted service. No
-  one other than the owner can use it or connect an account to it. It therefore
-  does not collect, receive, process, or store personal information belonging to
-  any other person.
+  The application has no user accounts, no sign-up, and no hosted service. The
+  credentials of its API project are not part of the public code, so no one other
+  than the owner can connect an account through that project. The application does
+  not collect information from other people. A video the owner supplies may show
+  or quote other people, and is handled as described below.
 </p>
 
 <h2>2. Information the application handles</h2>
-<p>The application handles only the following, and only on the owner's own computer:</p>
+<p>The application handles the following on the owner's own computer:</p>
 <ul>
   <li>
-    <strong>Video and audio files</strong> supplied by the owner, together with
-    transcripts generated from them. These are processed locally and never
-    transmitted anywhere except as part of an upload the owner initiates.
+    <strong>Video and audio files</strong> supplied by the owner. These are
+    processed locally. Finished clips and their captions are sent to YouTube,
+    Facebook or Instagram when the owner publishes them there.
+  </li>
+  <li>
+    <strong>Transcripts</strong> generated from those files. If a Gemini API key
+    is set, transcript text and the owner's written brief for the clips are sent
+    to Google's Gemini API to choose segments and write on-screen text and
+    captions.
   </li>
   <li>
     <strong>Google OAuth 2.0 credentials and tokens</strong> for the owner's own
     YouTube channel, used to authorise uploads to that channel.
+  </li>
+  <li>
+    <strong>Meta access tokens</strong> for the owner's own Facebook Page and
+    Instagram account, used to publish to them.
   </li>
 </ul>
 
 <h2>3. Google user data</h2>
 <p>
   The application requests the following scopes, used solely to publish the
-  owner's own clips to the owner's own channel:
+  owner's own clips to the owner's own channel and to check their status:
 </p>
 <ul>
   <li><code>https://www.googleapis.com/auth/youtube.upload</code></li>
@@ -63,29 +76,42 @@
 </ul>
 <p>
   Access and refresh tokens are stored locally on the owner's computer, in a
-  directory excluded from version control, and are never transmitted to any
-  server operated by the developer or by any third party. No server operated by
-  the developer exists.
+  directory excluded from version control. They are sent only to Google, to
+  authorise requests. No server operated by the developer exists.
 </p>
 <p>
   Google user data is never sold, never transferred to anyone, never used for
   advertising, and never used to train any model. It is used only to perform the
-  upload the owner explicitly initiates.
+  uploads the owner explicitly initiates and to check their status.
 </p>
 
 <h2>4. Retention and deletion</h2>
 <p>
-  Tokens remain on the owner's computer until they expire or are deleted. The
-  owner can delete them at any time by removing the local credentials file, and
+  Tokens remain on the owner's computer until the owner deletes them. The
+  owner can delete them at any time by removing the local credentials files, and
   can revoke the application's access at any time at
-  <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
-  Source videos and intermediate files are deleted automatically after each run.
+  <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>
+  for Google and in the
+  <a href="https://www.facebook.com/settings?tab=business_tools">Facebook settings</a>
+  for Facebook and Instagram. Extracted audio and subtitle files are deleted after
+  a run that produces clips. The source video, the latest transcript, the clips
+  and their earlier versions, their captions and transcript text, and the posting
+  queue remain until the owner deletes them.
 </p>
 
 <h2>5. Sharing</h2>
 <p>
-  Nothing is shared. There are no analytics, no tracking, no advertising
-  networks, no third-party processors, and no data transfers of any kind.
+  There are no analytics, no tracking, and no advertising networks. Content from
+  the owner's videos is sent to other companies in two cases only: transcript text
+  and the brief go to Google's Gemini API when a key is set, and clips with their
+  captions go to the platform the owner publishes to. Google's
+  <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> say that
+  text sent under the unpaid quota may be used to improve Google's products and
+  may be read by human reviewers.
+</p>
+<p>
+  The application also connects to Google and Meta to sign in and to check
+  uploads, and to Hugging Face to download the speech recognition model.
 </p>
 
 <h2>6. Limited Use</h2>
@@ -97,8 +123,8 @@
 
 <h2>7. Children</h2>
 <p>
-  The application is not directed at children and is not used by anyone other
-  than its owner, who is over 18.
+  The application is not directed at children. This copy is used only by its
+  owner, who is over 18.
 </p>
 
 <h2>8. Changes</h2>
