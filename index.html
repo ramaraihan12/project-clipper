@@ -30,12 +30,17 @@
   Project Clipper is a command-line desktop application that runs locally on its
   owner's computer. It takes a long video file, transcribes the speech, selects
   self-contained segments, crops them to a 9:16 vertical frame, burns in
-  subtitles, and writes the resulting clips to a local folder.
+  subtitles, and writes the resulting clips to a local folder. If a Gemini API
+  key is set, the text of the transcript is sent to Google's Gemini API to choose
+  the segments and write on-screen text and captions. Finished clips can be
+  published to YouTube, Facebook and Instagram.
 </p>
 <p>
-  It is built and used by one person for their own video channel. It is not a
-  product, not a service, and is not offered to anyone else. There are no user
-  accounts, no sign-up, and no hosted component of any kind.
+  It was built by one person for their own video channel. The source code is
+  <a href="https://github.com/ramaraihan12/project-clipper">public on GitHub</a>
+  under the MIT license, and anyone who runs it uses their own API credentials.
+  This page describes the developer's own copy. There are no user accounts, no
+  sign-up, and no hosted component of any kind.
 </p>
 
 <h2>How it uses the YouTube Data API</h2>
@@ -59,8 +64,9 @@
 
 <p>
   The application does not read, collect, or display data belonging to any other
-  channel or viewer. It does not request access to anyone else's account, and no
-  other person can connect an account to it.
+  channel or viewer. It does not request access to anyone else's account. The
+  credentials of its API project are not part of the public code, so no other
+  person can connect an account through that project.
 </p>
 
 <h2>Scope of access</h2>
@@ -71,7 +77,8 @@
 
 <h2>Who operates it</h2>
 <p>
-  A single independent developer. Number of users: one — the owner.
+  A single independent developer, who is the only user of this copy and its API
+  project.
 </p>
 
 <footer>
@@ -86,7 +93,7 @@
     <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the
     <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
   </p>
-  <p>Last updated: 21 September 2026</p>
+  <p>Last updated: 23 December 2026</p>
 </footer>
 
 </body>

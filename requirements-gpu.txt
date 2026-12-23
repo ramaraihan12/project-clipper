@@ -1,0 +1,6 @@
+# CUDA 12 runtime libraries for faster-whisper on NVIDIA GPUs. NVIDIA publishes
+# these under its own licence; read it before you redistribute them.
+# On Windows the DLLs land in nvidia/<pkg>/bin and clipper/cuda.py registers
+# them. On Linux, LD_LIBRARY_PATH has to point at them before Python starts.
+nvidia-cublas-cu12
+nvidia-cudnn-cu12>=9,<10
